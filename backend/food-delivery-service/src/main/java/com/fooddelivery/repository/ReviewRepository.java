@@ -1,0 +1,33 @@
+package com.fooddelivery.repository;
+
+import com.fooddelivery.entity.Review;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ReviewRepository extends JpaRepository<Review, Long> {
+    
+    Page<Review> findByProductIdOrderByCreatedAtDesc(Long productId, Pageable pageable);
+    
+    List<Review> findByProductIdOrderByCreatedAtDesc(Long productId);
+    
+    Page<Review> findByUserIdOrderByCreatedAtDesc(Long userId, Pageable pageable);
+    
+    Optional<Review> findByProductIdAndOrderId(Long productId, Long orderId);
+    
+    boolean existsByProductIdAndOrderId(Long productId, Long orderId);
+    
+    @Query("SELECT AVG(r.rating) FROM Review r WHERE r.product.id = :productId")
+    Double getAverageRatingByProductId(@Param("productId") Long productId);
+    
+    @Query("SELECT COUNT(r) FROM Review r WHERE r.product.id = :productId")
+    Long getReviewCountByProductId(@Param("productId") Long productId);
+}
+

@@ -1,0 +1,175 @@
+/* Chatbot Styles */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Message animations */
+.chat-message {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Scrollbar styling */
+.chatbot-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatbot-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Loader animation */
+.message-loader {
+  display: flex;
+  gap: 4px;
+}
+
+.loader-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  animation: pulse 1.4s infinite;
+}
+
+.loader-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Responsive design */
+@media (max-width: 512px) {
+  .chatbot-window {
+    width: calc(100vw - 32px) !important;
+    max-height: 70vh !important;
+    bottom: 20px !important;
+    right: 16px !important;
+  }
+
+  .chatbot-button {
+    bottom: 20px;
+    right: 16px;
+  }
+}
+
+/* HTML rendering in bot messages */
+.bot-message a {
+  color: #10b981;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.bot-message a:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+  color: #059669;
+}
+
+.bot-message img {
+  max-width: 200px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+/* Enhanced formatting for product lists */
+.bot-content {
+  line-height: 1.7;
+}
+
+.bot-content strong,
+.bot-content b {
+  font-weight: 600;
+  color: #1f2937;
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.bot-content ul,
+.bot-content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.bot-content li {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.bot-content p {
+  margin: 8px 0;
+}
+
+/* Format for numbered lists (product items) */
+.bot-content > p:first-child {
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+/* Spacing between product entries */
+.bot-content br {
+  display: block;
+  margin: 4px 0;
+  content: "";
+}
+
+/* Links styling within content */
+.bot-content a {
+  color: #10b981;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.bot-content a:hover {
+  background-color: #f0fdf4;
+  text-decoration: underline;
+}
+
+/* Price and status formatting */
+.bot-content em {
+  font-style: normal;
+  color: #059669;
+  font-weight: 500;
+}
